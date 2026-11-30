@@ -67,7 +67,13 @@ if command -v fzf &> /dev/null; then
 
   # fzf-tab (fuzzy completion menu)
   FZF_TAB="/opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh"
-  [[ -f "$FZF_TAB" ]] && source "$FZF_TAB"
+  if [[ -f "$FZF_TAB" ]]; then
+    source "$FZF_TAB"
+    # fzf-tab resolves itself to the versioned Cellar path; repoint at the
+    # stable opt symlink so open shells survive `brew upgrade` + cleanup.
+    FZF_TAB_HOME="${FZF_TAB:h}"
+    fpath=(${fpath:#*/Cellar/fzf-tab/*} "$FZF_TAB_HOME/lib")
+  fi
 fi
 
 # fnm (fast node manager)
