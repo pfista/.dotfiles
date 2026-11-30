@@ -5,6 +5,9 @@
 #   Sorin Ionescu <sorin.ionescu@gmail.com>
 #
 
+# Keep path/fpath unique so nested shells don't accumulate duplicates.
+typeset -gU path fpath
+
 # Ensure that a non-login, non-interactive shell has a defined environment.
 if [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprofile"
@@ -16,3 +19,6 @@ fi
 
 [[ -d "$HOME/.foundry/bin" ]] && export PATH="$PATH:$HOME/.foundry/bin"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+
+# -U only dedupes on array assignment; re-assign after scalar PATH= edits.
+path=($path)

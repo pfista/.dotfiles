@@ -102,3 +102,6 @@ command -v atuin &> /dev/null && eval "$(atuin init zsh --disable-up-arrow)"
 
 # Machine-specific overrides
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Drop duplicates added via scalar PATH= edits (see zshenv)
+path=($path)
