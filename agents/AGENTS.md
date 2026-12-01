@@ -10,6 +10,18 @@ win where they differ.
 - Settings that are not secret and do not vary between environments go in a
   config file. Ask before adding a new application environment variable.
 
+## Agent commits and signing
+
+- Agent commits use the Patrol Bot identity and the local SSH signing key
+  at `~/.ssh/patrol_bot` (public key: `~/.ssh/patrol_bot.pub`) on both Macs.
+  This supports unattended signing without 1Password or Touch ID.
+- Use the agent session's Git signing configuration: SSH signing through
+  `/usr/bin/ssh-keygen`, with commit signing enabled. If it is missing, use
+  command-scoped Git options; do not change the personal Git configuration.
+- Signing does not grant permission to stage, commit or push. Follow the
+  current task's authorization and the repository's rules. GitHub push
+  authentication is separate from commit signing.
+
 ## Secrets and environment files
 
 - Never hardcode a secret or print its value. Use the project's own secret
