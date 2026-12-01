@@ -21,6 +21,13 @@ These files are created by the setup script but need your info:
 
 ## What's Included
 
+### Coding agents
+
+- `agents/AGENTS.md` holds the global instructions for coding agents. The setup
+  script links it as both `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, so
+  Claude Code and Codex follow the same rules on every machine. It is public:
+  keep client names and secrets out of it.
+
 ### Shell (Zsh + Prezto)
 
 - [Prezto](https://github.com/pfista/prezto) fork with vi-mode, git, syntax-highlighting, autosuggestions

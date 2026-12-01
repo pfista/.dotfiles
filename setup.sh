@@ -297,6 +297,14 @@ if [ -f "$DOTFILES_DIR/.editorconfig" ]; then
     safe_symlink "$DOTFILES_DIR/.editorconfig" "$HOME/.editorconfig"
 fi
 
+# Symlink the shared instructions for coding agents. Claude Code and Codex
+# read the same file, so the two tools and every machine follow one set of rules.
+if [ -f "$DOTFILES_DIR/agents/AGENTS.md" ]; then
+    mkdir -p "$HOME/.claude" "$HOME/.codex"
+    safe_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+    safe_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+fi
+
 # Create git template directory if referenced in gitconfig
 if [ -d "$DOTFILES_DIR/.git_template" ]; then
     safe_symlink "$DOTFILES_DIR/.git_template" "$HOME/.git_template"
