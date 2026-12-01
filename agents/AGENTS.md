@@ -48,8 +48,9 @@ win where they differ.
 <!-- rex-terminal-defaults:begin -->
 # Long-running processes in Rex
 
-- Run commands with your normal shell tool. Don't use Rex for commands that finish on their own, such as reading files, searching, Git, installs, builds, and tests.
-- Use Rex only for long-running processes the user may want to watch, such as dev servers, watchers, log tails, workers, and tunnels, and whenever the user asks to see something there. Start these in Rex instead of your tool's own background mode.
+- Run routine local commands with your normal shell tool, including reading files, searching, Git, installs, builds, and tests. They do not need Rex tabs unless the user asks to see them there.
+- Use Rex for commands on another machine through its existing Rex connection, including Git and other commands that finish on their own.
+- Use Rex for long-running processes the user may want to watch, such as dev servers, watchers, log tails, workers, and tunnels, and whenever the user asks to see something there. Start these in Rex instead of your tool's own background mode.
 - Put them in the repository's Rex session, even when you're running in a different session, unless the user names another place. There's one session per repository, labeled with the repository's folder name in lowercase, with other characters replaced by hyphens (for example, `my-site-com`). For a Git worktree, use the main checkout's folder name, which is the parent of `git rev-parse --path-format=absolute --git-common-dir`, and add the worktree or branch name to tab names. Find the session with `rex ls --json`, and create it with `rex new LABEL -c REPO_ROOT --json` only if it doesn't exist. Don't rename a repository session, even if Rex's session-start message asks you to name the session after your task.
 - Give each process its own tab, named for what it runs, such as `web dev server` or `api logs`: `rex window new -s SESSION 'NAME' -c DIR --keep-open --focus=false --json -- COMMAND`. Before starting one, check the session's tabs and reuse a matching process that's still running. If it has exited, read its output, then start it in a new tab and close the old one.
 - Confirm the process is ready by reading its tab with `rex capture` or requesting the address it serves. Leave it running when you finish, and tell the user which session and tab it's in.
