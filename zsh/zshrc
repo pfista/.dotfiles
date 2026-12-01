@@ -15,6 +15,16 @@ alias t='turbo'
 alias pr='gh pr create --draft --body "" --title'
 alias gp='git pull'  # override Prezto's gp=git push
 
+# Socket Firewall: filter package-manager traffic and block known-malicious
+# packages before they install or run scripts. Added 2026-07-10.
+# Guarded so shells still work if sfw is uninstalled.
+if command -v sfw &> /dev/null; then
+  alias npm='sfw npm'
+  alias pnpm='sfw pnpm'
+  alias pn='sfw pnpm'
+  alias pip='sfw pip'
+fi
+
 # Navigation
 alias ..='cd ..'
 alias ...='cd ../..'

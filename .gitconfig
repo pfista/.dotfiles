@@ -61,6 +61,7 @@
 [credential]
 [init]
 	templatedir = ~/.git_template
+	defaultBranch = main
 [commit]
 	gpgsign = true
 
@@ -76,3 +77,15 @@
 # Include local configuration (user info, machine-specific settings)
 [include]
   path = ~/.gitconfig.local
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://origin.cursor.com/git"]
+	helper = 
+	helper = !/Users/pfista/.local/bin/origin credential-helper
+[credential "https://origin.cursor.com"]
+	helper = 
+	helper = !/Users/pfista/.local/bin/origin credential-helper
