@@ -14,6 +14,9 @@ win where they differ.
 
 - Never hardcode a secret or print its value. Use the project's own secret
   setup.
+- Use the 1Password CLI (`op`) to access 1Password Environments and vaults.
+  For unattended work, prefer a 1Password service account when available
+  and supported by the resource being accessed.
 - In a git worktree, copy missing untracked env files (`.env`, `.env.local`)
   from the main checkout. Never overwrite an existing one, and never use
   Production credentials in place of local ones.
