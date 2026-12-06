@@ -56,5 +56,5 @@ win where they differ.
 - Confirm the process is ready by reading its tab with `rex capture` or requesting the address it serves. Leave it running when you finish, and tell the user which session and tab it's in.
 - Don't stop or restart a process you didn't start unless the task requires it or the user asks, and say when you do. Never type into a pane that's running an agent or another program.
 - Rex doesn't expand your permissions. Follow your tool's sandbox and approval rules, and ask for the usual approval when a command needs it.
-- If `rex` isn't on PATH, use `/Users/pfista/.local/bin/rex`, or the app-bundle fallback `/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex`. If Rex isn't available, run the process with your tool's own background mode and tell the user.
+- If `rex` isn't on PATH, use `/Users/pfista/.local/bin/rex`, or the app-bundle fallback `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex`. If Rex isn't available, run the process with your tool's own background mode and tell the user.
 <!-- rex-terminal-defaults:end -->

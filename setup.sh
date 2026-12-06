@@ -297,12 +297,14 @@ if [ -f "$DOTFILES_DIR/.editorconfig" ]; then
     safe_symlink "$DOTFILES_DIR/.editorconfig" "$HOME/.editorconfig"
 fi
 
-# Symlink the shared instructions for coding agents. Claude Code and Codex
-# read the same file, so the two tools and every machine follow one set of rules.
+# Symlink the shared instructions for coding agents. Claude Code, Codex and
+# Google Antigravity read the same file, so every tool and every machine follow
+# one set of rules. Antigravity loads ~/.gemini/config/AGENTS.md as a global rule.
 if [ -f "$DOTFILES_DIR/agents/AGENTS.md" ]; then
-    mkdir -p "$HOME/.claude" "$HOME/.codex"
+    mkdir -p "$HOME/.claude" "$HOME/.codex" "$HOME/.gemini/config"
     safe_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
     safe_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+    safe_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
 fi
 
 # Create git template directory if referenced in gitconfig
